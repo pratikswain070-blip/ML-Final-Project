@@ -5,6 +5,9 @@ Uses the 13-feature Random Forest model saved in `outputs/model_artifacts.pkl`.
 
 import os
 import pickle
+import subprocess
+import sys
+import warnings
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -23,8 +26,17 @@ st.set_page_config(page_title="Case 50: Ride Demand Predictor", page_icon="🚕"
 
 @st.cache_resource
 def load_artifacts():
-    with open(os.path.join(BASE_DIR, "outputs", "model_artifacts.pkl"), "rb") as f:
-        return pickle.load(f)
+    pkl_path = os.path.join(BASE_DIR, "outputs", "model_artifacts.pkl")
+    try:
+        from sklearn.exceptions import InconsistentVersionWarning
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", InconsistentVersionWarning)
+            with open(pkl_path, "rb") as f:
+                return pickle.load(f)
+    except Exception:
+        subprocess.run([sys.executable, os.path.join(BASE_DIR, "train_and_evaluate.py")], check=True, cwd=BASE_DIR)
+        with open(pkl_path, "rb") as f:
+            return pickle.load(f)
 
 
 @st.cache_data
