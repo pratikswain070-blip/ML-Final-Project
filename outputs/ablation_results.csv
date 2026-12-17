@@ -1,0 +1,7 @@
+experiment,n_features,train_mae,test_mae,step_change
+A0: Raw columns only,5,16.34,17.95,0.0
+A1: + Time & Cyclical (sin/cos),9,6.34,6.99,-10.97
+A2: + Location & Past Lags,12,5.23,6.31,-0.68
+A3: + Forecast Rain & Events,12,5.23,6.31,0.0
+A4: + Rain x Peak Interaction (All 13),13,5.19,6.09,-0.22
+Linear Regression (Raw),5,26.23,27.04,9.09

@@ -1,0 +1,6 @@
+timestamp,zone_name,hour,hour_sin,hour_cos,day_of_week,day_type,distance_to_nearest_hotspot,rain_mm,rain_x_peak,demand_lag_24h,demand_lag_168h,ride_requests
+2026-03-06 23:00:00,Andheri West,23,-0.2588,0.9659,4,Weekday,6.38,0.0,0.0,87.0,90.0,87
+2026-03-07 00:00:00,Bandra,0,0.0,1.0,5,Weekend,4.07,0.0,0.0,78.0,118.0,109
+2026-03-09 08:00:00,Lower Parel,8,0.866,-0.5,0,Weekday,0.84,6.0,6.0,96.0,127.0,142
+2026-03-10 18:00:00,BKC,18,-1.0,-0.0,1,Weekday,0.17,12.0,12.0,159.0,112.0,216
+2026-03-14 14:00:00,Airport,14,-0.5,-0.866,5,Weekend,0.07,0.0,0.0,186.0,203.0,187
